@@ -1,0 +1,46 @@
+
+# Dependencies
+**/node_modules/
+.pnpm-store/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+**/dist/
+**/build/
+**/coverage/
+*.tsbuildinfo
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Temporary files
+.cache/
+.temp/
+*.tmp
+
+# Logs and OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Git internals
+.git/
+
+# Private uploads & business data (never commit)
+backend/storage/
+*.xlsx
+*.xls
+*.xlsm
+*.csv

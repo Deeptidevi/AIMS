@@ -1,0 +1,35 @@
+{
+  "name": "aim-sales-journey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AIM Sales Journey — PERN Stack Modular Monolith",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @aim/backend --filter @aim/frontend dev",
+    "dev:backend": "pnpm --filter @aim/backend dev",
+    "dev:frontend": "pnpm --filter @aim/frontend dev",
+    "build": "pnpm --filter @aim/backend build && pnpm --filter @aim/frontend build",
+    "typecheck": "pnpm --filter @aim/backend typecheck && pnpm --filter @aim/frontend typecheck",
+    "test": "pnpm --filter @aim/backend test && pnpm --filter @aim/frontend test",
+    "test:backend": "pnpm --filter @aim/backend test",
+    "test:live-db": "pnpm --filter @aim/backend test:live-db",
+    "test:frontend": "pnpm --filter @aim/frontend test",
+    "test:e2e": "playwright test",
+    "prisma:validate": "pnpm --filter @aim/backend prisma:validate",
+    "prisma:generate": "pnpm --filter @aim/backend prisma:generate",
+    "prisma:migrate": "pnpm --filter @aim/backend prisma:migrate",
+    "prisma:migrate:deploy": "pnpm --filter @aim/backend prisma:migrate:deploy",
+    "prisma:seed": "pnpm --filter @aim/backend prisma:seed"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.6.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "prisma": "^6.6.0",
+    "typescript": "^5.8.2"
+  }
+}
