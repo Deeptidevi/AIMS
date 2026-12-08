@@ -1,3 +1,5 @@
+import { API_BASE_URL } from "../config/env";
+
 export interface ApiErrorPayload {
   code: string;
   message: string;
@@ -21,7 +23,6 @@ export class ApiClientError extends Error {
   }
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
 
 interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
@@ -30,7 +31,7 @@ interface RequestOptions extends Omit<RequestInit, "body"> {
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { body, headers, ...rest } = options;
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = `${API_BASE_URL.replace(/\/$/, "")}${normalizedPath}`;
+  const url = `${API_BASE_URL}${normalizedPath}`;
 
   const response = await fetch(url, {
     ...rest,

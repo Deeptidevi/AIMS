@@ -1,5 +1,6 @@
 import type { LoginFormValues } from "../schemas/auth";
 import type { AuthSessionProfile } from "../types/auth";
+import { API_ROOT_URL } from "../config/env";
 import { apiRequest } from "./apiClient";
 
 export interface HealthResponse {
@@ -49,8 +50,7 @@ export const authService = {
   },
 
   async checkHealth(): Promise<HealthResponse> {
-    const base = (import.meta.env.VITE_API_BASE_URL ?? "/api/v1").replace(/\/v1\/?$/, "");
-    const res = await fetch(`${base}/health`, { credentials: "include" });
+    const res = await fetch(`${API_ROOT_URL}/health`, { credentials: "include" });
     return (await res.json()) as HealthResponse;
   },
 };

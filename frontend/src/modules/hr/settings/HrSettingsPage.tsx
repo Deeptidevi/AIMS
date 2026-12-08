@@ -23,10 +23,10 @@ import {
   type OnboardingChecklistItem,
   type PptCriterionItem,
 } from "./hrSettingsService";
+import { API_BASE_URL } from "../../../config/env";
 
 const HR_SETTINGS_QUERY_KEY = ["hr-settings"] as const;
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "/api/v1").replace(/\/$/, "");
 
 function readFileAsBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {

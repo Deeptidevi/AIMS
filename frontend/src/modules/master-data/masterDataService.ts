@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../config/env";
 import { apiRequest } from "../../services/apiClient";
 
 export type VerificationStatus = "PENDING" | "VERIFIED" | "INCOMPLETE" | "INVALID";
@@ -150,7 +151,6 @@ export interface HeaderPreviewResponse {
   sampleRows: Array<Record<string, string>>;
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
 
 export const masterDataService = {
   list(params: MasterDataFilterParams) {
@@ -314,7 +314,7 @@ export const masterDataService = {
       }
     }
 
-    const url = `${API_BASE_URL.replace(/\/$/, "")}/exports/master-data?${query.toString()}`;
+    const url = `${API_BASE_URL}/exports/master-data?${query.toString()}`;
     const response = await fetch(url, { credentials: "include" });
     if (!response.ok) {
       throw new Error("Export failed");
