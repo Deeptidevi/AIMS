@@ -44,3 +44,6 @@ backend/storage/
 *.xls
 *.xlsm
 *.csv
+
+# Legacy migration outputs (backups, dry-run reports with business data)
+migration-output/
